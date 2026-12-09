@@ -1,6 +1,7 @@
 import { BrowserRouter, Routes, Route } from "react-router";
 import StartStopContinuePage from "../pages/start-stop-continue.page";
 import StartRetroPage from "../pages/start-retro.page";
+import RetroSessionPage from "../pages/retro-session.page";
 
 const RetroHorseRoutes = () => {
   return (
@@ -13,6 +14,7 @@ const RetroHorseRoutes = () => {
           path="/start-stop-continue"
           element={<StartStopContinuePage />}
         />
+        <Route path="/session/:retroId" element={<RetroSessionPage />} />
         {/* <Route path="/what-went-well" element={<HomePage />} /> */}
       </Routes>
     </BrowserRouter>
