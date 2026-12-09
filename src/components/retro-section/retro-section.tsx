@@ -1,5 +1,6 @@
 import { Button } from "@mui/material";
-import { useState } from "react";
+import { useState, type FC } from "react";
+import styles from "./retro-section.module.css";
 
 export interface TicketListProps {
   tickets: Ticket[];
@@ -7,9 +8,18 @@ export interface TicketListProps {
 
 export interface Ticket {
   copy: string;
+  section?: string;
 }
 
-const RetroSection = () => {
+export interface RetroSectionProps {
+  title: string;
+}
+
+const RetroSection: FC<RetroSectionProps> = ({
+  title,
+  //   backgroundColour,
+  //   foregroundColour = "midnight",
+}) => {
   const [ticket, setTicket] = useState("");
   const [ticketList, setTicketList] = useState<Ticket[]>([]);
   const [showForm, setShowForm] = useState(false);
@@ -29,8 +39,8 @@ const RetroSection = () => {
   };
 
   return (
-    <div>
-      <h4>Start</h4>
+    <div className={styles.retroSectionContainer}>
+      <h4>{title}</h4>
       <Button onClick={() => setShowForm(true)}>Add ticket</Button>
 
       {showForm && (
