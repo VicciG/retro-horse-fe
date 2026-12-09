@@ -1,5 +1,23 @@
 .retroSectionContainer {
-    background-color: greenyellow;
-    border: 1px solid green;
-    border-radius: 25px;
+    background-color: inherit;
+    border: 1px solid;
+    border-color: inherit;
+    border-radius: 50px;
+    min-width: 600px;
+    min-height: 500px;
+    margin: 20px;
+}
+
+.addTicketContainer {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    align-items: center;
+}
+
+.ticket {
+    background-color: inherit;
+    border: 1px solid;
+    border-color: inherit;
+    min-width: fit-content;
 }

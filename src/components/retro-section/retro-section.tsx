@@ -2,9 +2,9 @@ import { Button } from "@mui/material";
 import { useState, type FC } from "react";
 import styles from "./retro-section.module.css";
 
-export interface TicketListProps {
-  tickets: Ticket[];
-}
+// export interface TicketListProps {
+//   tickets: Ticket[];
+// }
 
 export interface Ticket {
   copy: string;
@@ -13,12 +13,19 @@ export interface Ticket {
 
 export interface RetroSectionProps {
   title: string;
+  tickets: Ticket[];
+  sectionColour?: string;
+  sectionBorderColour?: string;
+  ticketColour?: string;
+  ticketBorderColour?: string;
 }
 
 const RetroSection: FC<RetroSectionProps> = ({
   title,
-  //   backgroundColour,
-  //   foregroundColour = "midnight",
+  sectionColour = "#9ACD32",
+  sectionBorderColour = "#228B22",
+  ticketColour = "#FAFA33",
+  ticketBorderColour = "#E1AD01",
 }) => {
   const [ticket, setTicket] = useState("");
   const [ticketList, setTicketList] = useState<Ticket[]>([]);
@@ -39,26 +46,41 @@ const RetroSection: FC<RetroSectionProps> = ({
   };
 
   return (
-    <div className={styles.retroSectionContainer}>
+    <div
+      className={styles.retroSectionContainer}
+      style={{
+        backgroundColor: sectionColour,
+        borderColor: sectionBorderColour,
+      }}
+    >
       <h4>{title}</h4>
-      <Button onClick={() => setShowForm(true)}>Add ticket</Button>
 
-      {showForm && (
-        <div className="form">
-          <input
-            type="text"
-            placeholder="Add ticket to retro"
-            name="ticket"
-            onChange={handleAddTicket}
-          />
+      <div className={styles.addTicketContainer}>
+        <Button onClick={() => setShowForm(true)}>Add ticket</Button>
+        {showForm && (
+          <div>
+            <input
+              type="text"
+              placeholder="Add ticket to retro"
+              name="ticket"
+              onChange={handleAddTicket}
+            />
 
-          <Button onClick={handleClick}>Add ticket</Button>
-        </div>
-      )}
+            <Button onClick={handleClick}>Add to board</Button>
+          </div>
+        )}
+      </div>
 
-      <div className="results">
+      <div>
         {ticketList.map((currentTicket, index) => (
-          <div key={index}>
+          <div
+            className={styles.ticket}
+            style={{
+              backgroundColor: ticketColour,
+              borderColor: ticketBorderColour,
+            }}
+            key={index}
+          >
             <p>{currentTicket.copy}</p>
           </div>
         ))}
