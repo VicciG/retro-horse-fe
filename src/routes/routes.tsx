@@ -1,5 +1,5 @@
 import { BrowserRouter, Routes, Route } from "react-router";
-import StartStopContinuePage from "../pages/start-stop-continue.page";
+import StartStopContinue from "../components/start-stop-continue";
 import StartRetroPage from "../pages/start-retro.page";
 import RetroSessionPage from "../pages/retro-session.page";
 
@@ -12,7 +12,7 @@ const RetroHorseRoutes = () => {
         {/* <Route path="/starfish" element={<HomePage />} /> */}
         <Route
           path="/start-stop-continue"
-          element={<StartStopContinuePage />}
+          element={<StartStopContinue tickets={[]} />}
         />
         <Route path="/session/:retroId" element={<RetroSessionPage />} />
         {/* <Route path="/what-went-well" element={<HomePage />} /> */}

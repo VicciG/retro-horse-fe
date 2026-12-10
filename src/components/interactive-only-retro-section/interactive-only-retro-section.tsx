@@ -20,7 +20,10 @@ export interface InteractiveOnlyRetroSectionProps {
   sectionColour?: string;
   sectionBorderColour?: string;
   ticketColour?: string;
+  ticketColours?: string[];
   ticketBorderColour?: string;
+  ticketBorderRadius?: string;
+  textColour?: string;
 }
 
 const InteractiveOnlyRetroSection: FC<InteractiveOnlyRetroSectionProps> = ({
@@ -31,7 +34,10 @@ const InteractiveOnlyRetroSection: FC<InteractiveOnlyRetroSectionProps> = ({
   sectionColour = "#FF7F50",
   sectionBorderColour = "#CD5B45",
   ticketColour = "#FAFA33",
+  ticketColours,
   ticketBorderColour = "#E1AD01",
+  ticketBorderRadius = "0",
+  textColour = "inherit",
 }) => {
   const [ticket, setTicket] = useState("");
   const [ticketList, setTicketList] = useState<Ticket[]>([]);
@@ -60,12 +66,18 @@ const InteractiveOnlyRetroSection: FC<InteractiveOnlyRetroSectionProps> = ({
       style={{
         backgroundColor: sectionColour,
         borderColor: sectionBorderColour,
+        color: textColour,
       }}
     >
       <h3>{title}</h3>
 
       <div className={styles.addTicketContainer}>
-        <Button onClick={() => setShowForm(true)}>{addTicketButtonCopy}</Button>
+        <Button
+          onClick={() => setShowForm(true)}
+          sx={{ color: textColour }}
+        >
+          {addTicketButtonCopy}
+        </Button>
         {showForm && (
           <div>
             <input
@@ -75,7 +87,9 @@ const InteractiveOnlyRetroSection: FC<InteractiveOnlyRetroSectionProps> = ({
               onChange={handleAddTicket}
             />
 
-            <Button onClick={handleClick}>Add to board</Button>
+            <Button onClick={handleClick} sx={{ color: textColour }}>
+              Add to board
+            </Button>
           </div>
         )}
       </div>
@@ -85,8 +99,11 @@ const InteractiveOnlyRetroSection: FC<InteractiveOnlyRetroSectionProps> = ({
           <div
             className={styles.ticket}
             style={{
-              backgroundColor: ticketColour,
+              backgroundColor:
+                ticketColours?.[index % ticketColours.length] ?? ticketColour,
               borderColor: ticketBorderColour,
+              borderRadius: ticketBorderRadius,
+              color: textColour,
             }}
             key={index}
           >

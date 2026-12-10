@@ -17,7 +17,10 @@ export interface RetroSectionProps {
   sectionColour?: string;
   sectionBorderColour?: string;
   ticketColour?: string;
+  ticketColours?: string[];
   ticketBorderColour?: string;
+  ticketBorderRadius?: string;
+  textColour?: string;
 }
 
 const RetroSection: FC<RetroSectionProps> = ({
@@ -26,7 +29,10 @@ const RetroSection: FC<RetroSectionProps> = ({
   sectionColour = "#9ACD32",
   sectionBorderColour = "#228B22",
   ticketColour = "#FAFA33",
+  ticketColours,
   ticketBorderColour = "#E1AD01",
+  ticketBorderRadius = "0",
+  textColour = "inherit",
 }) => {
   const [ticket, setTicket] = useState("");
   const [ticketList, setTicketList] = useState(tickets);
@@ -52,12 +58,18 @@ const RetroSection: FC<RetroSectionProps> = ({
       style={{
         backgroundColor: sectionColour,
         borderColor: sectionBorderColour,
+        color: textColour,
       }}
     >
       <h4>{title}</h4>
 
       <div className={styles.addTicketContainer}>
-        <Button onClick={() => setShowForm(true)}>Add ticket</Button>
+        <Button
+          onClick={() => setShowForm(true)}
+          sx={{ color: textColour }}
+        >
+          Add ticket
+        </Button>
         {showForm && (
           <div>
             <input
@@ -67,7 +79,9 @@ const RetroSection: FC<RetroSectionProps> = ({
               onChange={handleAddTicket}
             />
 
-            <Button onClick={handleClick}>Add to board</Button>
+            <Button onClick={handleClick} sx={{ color: textColour }}>
+              Add to board
+            </Button>
           </div>
         )}
       </div>
@@ -77,8 +91,11 @@ const RetroSection: FC<RetroSectionProps> = ({
           <div
             className={styles.ticket}
             style={{
-              backgroundColor: ticketColour,
+              backgroundColor:
+                ticketColours?.[index % ticketColours.length] ?? ticketColour,
               borderColor: ticketBorderColour,
+              borderRadius: ticketBorderRadius,
+              color: textColour,
             }}
             key={index}
           >
