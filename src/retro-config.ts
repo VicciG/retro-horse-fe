@@ -61,5 +61,5 @@ export const retroConfig = [
 ];
 export const themeConfig = [
   { themeName: "Christmas", theme: RetroTheme.Christmas },
-  { themeName: "AutoTrader", theme: RetroTheme.Autotrader },
+  { themeName: "Autotrader", theme: RetroTheme.Autotrader },
 ];

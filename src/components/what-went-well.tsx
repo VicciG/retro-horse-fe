@@ -27,7 +27,7 @@ const WhatWentWell = ({
 
   return (
     <div style={{ color: themeStyles.section.textColour }}>
-      <h1>Team Name</h1>
+      <h1>RetroHorse</h1>
       <div className={styles.pageContainer}>
         <div className={styles.retroSectionsContainer}>
           <RetroSection
