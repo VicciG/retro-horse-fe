@@ -12,6 +12,7 @@ interface WhatWentWellProps {
   theme?: RetroTheme;
   onAddTicket?: (category: string, text: string) => Promise<void>;
   onAddAction?: (category: string, text: string) => Promise<void>;
+  onEndRetro?: () => Promise<void>;
 }
 
 const WhatWentWell = ({
@@ -20,6 +21,7 @@ const WhatWentWell = ({
   theme = RetroTheme.Christmas,
   onAddTicket,
   onAddAction,
+  onEndRetro,
 }: WhatWentWellProps) => {
   const themeStyles = getRetroThemeStyles(theme);
 
@@ -170,7 +172,7 @@ const WhatWentWell = ({
           />
         </div>
       </div>
-      <EndRetroButton />
+      <EndRetroButton onEndRetro={onEndRetro} />
     </div>
   );
 };

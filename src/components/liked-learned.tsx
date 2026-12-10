@@ -8,12 +8,20 @@ import { getRetroThemeStyles, RetroTheme } from "../themes/retro-theme";
 
 interface LikedLearnedProps {
   tickets: Ticket[];
+  actions?: Ticket[];
   theme?: RetroTheme;
+  onAddTicket?: (category: string, text: string) => Promise<void>;
+  onAddAction?: (category: string, text: string) => Promise<void>;
+  onEndRetro?: () => Promise<void>;
 }
 
 const LikedLearned = ({
   tickets,
+  actions = [],
   theme = RetroTheme.Autotrader,
+  onAddTicket,
+  onAddAction,
+  onEndRetro,
 }: LikedLearnedProps) => {
   const themeStyles = getRetroThemeStyles(theme);
 
@@ -31,6 +39,11 @@ const LikedLearned = ({
             ticketBorderColour={themeStyles.section.ticketBorder}
             ticketBorderRadius={themeStyles.section.ticketBorderRadius}
             textColour={themeStyles.section.textColour}
+            onAddTicket={
+              onAddTicket
+                ? (copy) => onAddTicket("liked", copy)
+                : undefined
+            }
           />
           <RetroSection
             title="Learned"
@@ -41,6 +54,11 @@ const LikedLearned = ({
             ticketBorderColour={themeStyles.section.ticketBorder}
             ticketBorderRadius={themeStyles.section.ticketBorderRadius}
             textColour={themeStyles.section.textColour}
+            onAddTicket={
+              onAddTicket
+                ? (copy) => onAddTicket("learned", copy)
+                : undefined
+            }
           />
           <RetroSection
             title="Lacked"
@@ -51,16 +69,26 @@ const LikedLearned = ({
             ticketBorderColour={themeStyles.section.ticketBorder}
             ticketBorderRadius={themeStyles.section.ticketBorderRadius}
             textColour={themeStyles.section.textColour}
+            onAddTicket={
+              onAddTicket
+                ? (copy) => onAddTicket("lacked", copy)
+                : undefined
+            }
           />
           <RetroSection
             title="Longed For"
-            tickets={tickets.filter((t) => t.category === "longed-for")}
+            tickets={tickets.filter((t) => t.category === "longed")}
             sectionColour={themeStyles.section.sectionBackground}
             sectionBorderColour={themeStyles.section.sectionBorder}
             ticketColours={themeStyles.section.ticketColours}
             ticketBorderColour={themeStyles.section.ticketBorder}
             ticketBorderRadius={themeStyles.section.ticketBorderRadius}
             textColour={themeStyles.section.textColour}
+            onAddTicket={
+              onAddTicket
+                ? (copy) => onAddTicket("longed", copy)
+                : undefined
+            }
           />
           <RetroSection
             title="Shout Outs"
@@ -71,13 +99,20 @@ const LikedLearned = ({
             ticketBorderColour={themeStyles.section.ticketBorder}
             ticketBorderRadius={themeStyles.section.ticketBorderRadius}
             textColour={themeStyles.section.textColour}
+            onAddTicket={
+              onAddTicket
+                ? (copy) => onAddTicket("shout-outs", copy)
+                : undefined
+            }
           />
         </div>
 
         <div className={styles.interactiveOnlyRetroSectionsContainer}>
           <InteractiveOnlyRetroSection
             title={"Previous Actions"}
-            tickets={[]}
+            tickets={actions.filter(
+              (action) => action.category === "previous-actions",
+            )}
             addTicketButtonCopy={"Add action"}
             inputType={"text"}
             inputPlaceholder={"Add a previous action"}
@@ -89,10 +124,17 @@ const LikedLearned = ({
               themeStyles.interactiveSection.ticketBorderRadius
             }
             textColour={themeStyles.interactiveSection.textColour}
+            onAddTicket={
+              onAddAction
+                ? (copy) => onAddAction("previous-actions", copy)
+                : undefined
+            }
           />
           <InteractiveOnlyRetroSection
             title={"Temp Check"}
-            tickets={[]}
+            tickets={actions.filter(
+              (action) => action.category === "temp-check",
+            )}
             addTicketButtonCopy={"Add temp check"}
             inputType={"number"}
             inputPlaceholder={"Add your temp check"}
@@ -104,10 +146,17 @@ const LikedLearned = ({
               themeStyles.interactiveSection.ticketBorderRadius
             }
             textColour={themeStyles.interactiveSection.textColour}
+            onAddTicket={
+              onAddAction
+                ? (copy) => onAddAction("temp-check", copy)
+                : undefined
+            }
           />
           <InteractiveOnlyRetroSection
             title={"Actions to Take Away"}
-            tickets={[]}
+            tickets={actions.filter(
+              (action) => action.category === "actions-to-take-away",
+            )}
             addTicketButtonCopy={"Add action"}
             inputType={"text"}
             inputPlaceholder={"Add a future action"}
@@ -119,10 +168,15 @@ const LikedLearned = ({
               themeStyles.interactiveSection.ticketBorderRadius
             }
             textColour={themeStyles.interactiveSection.textColour}
+            onAddTicket={
+              onAddAction
+                ? (copy) => onAddAction("actions-to-take-away", copy)
+                : undefined
+            }
           />
         </div>
       </div>
-      <EndRetroButton />
+      <EndRetroButton onEndRetro={onEndRetro} />
     </div>
   );
 };
