@@ -14,6 +14,7 @@ export interface Ticket {
 export interface RetroSectionProps {
   title: string;
   tickets: Ticket[];
+  onAddTicket?: (copy: string) => Promise<void>;
   sectionColour?: string;
   sectionBorderColour?: string;
   ticketColour?: string;
@@ -26,6 +27,7 @@ export interface RetroSectionProps {
 const RetroSection: FC<RetroSectionProps> = ({
   title,
   tickets,
+  onAddTicket,
   sectionColour = "#9ACD32",
   sectionBorderColour = "#228B22",
   ticketColour = "#FAFA33",
@@ -37,20 +39,41 @@ const RetroSection: FC<RetroSectionProps> = ({
   const [ticket, setTicket] = useState("");
   const [ticketList, setTicketList] = useState(tickets);
   const [showForm, setShowForm] = useState(false);
+  const [addError, setAddError] = useState<string | null>(null);
 
   const handleAddTicket = (event: React.ChangeEvent<HTMLInputElement>) => {
     setTicket(event.target.value);
   };
 
-  const handleClick = () => {
-    if (!ticket.trim()) {
+  const handleClick = async () => {
+    const trimmedTicket = ticket.trim();
+    if (!trimmedTicket) {
       return;
     }
-    setTicketList((currentTickets) => [...currentTickets, { copy: ticket }]);
 
-    setTicket("");
-    setShowForm(false);
+    try {
+      if (onAddTicket) {
+        await onAddTicket(trimmedTicket);
+      } else {
+        setTicketList((currentTickets) => [
+          ...currentTickets,
+          { copy: trimmedTicket },
+        ]);
+      }
+
+      setTicket("");
+      setShowForm(false);
+      setAddError(null);
+    } catch (requestError: unknown) {
+      setAddError(
+        requestError instanceof Error
+          ? requestError.message
+          : "The ticket could not be added",
+      );
+    }
   };
+
+  const visibleTickets = onAddTicket ? tickets : ticketList;
 
   return (
     <div
@@ -82,12 +105,13 @@ const RetroSection: FC<RetroSectionProps> = ({
             <Button onClick={handleClick} sx={{ color: textColour }}>
               Add to board
             </Button>
+            {addError && <p role="alert">{addError}</p>}
           </div>
         )}
       </div>
 
       <div>
-        {ticketList.map((currentTicket, index) => (
+        {visibleTickets.map((currentTicket, index) => (
           <div
             className={styles.ticket}
             style={{

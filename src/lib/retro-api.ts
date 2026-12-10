@@ -3,6 +3,13 @@ export interface RetroCard {
   text: string;
 }
 
+export interface AddRetroCardInput {
+  category: string;
+  text: string;
+  submittedBy: string;
+  anonymous: boolean;
+}
+
 export interface RetroSessionData {
   retro: {
     id: string;
@@ -42,4 +49,33 @@ const getRetroSession = async (retroId: string): Promise<RetroSessionData> => {
   return response.json() as Promise<RetroSessionData>;
 };
 
-export { getRetroSession };
+const addRetroCard = async (
+  retroId: string,
+  input: AddRetroCardInput,
+): Promise<void> => {
+  if (!apiToken) {
+    throw new Error("VITE_RETRO_API_TOKEN is not configured");
+  }
+
+  const response = await fetch(
+    new URL(
+      `/retros/${encodeURIComponent(retroId)}/cards`,
+      apiBaseUrl,
+    ),
+    {
+      method: "POST",
+      headers: {
+        accept: "application/json",
+        authorization: `Bearer ${apiToken}`,
+        "content-type": "application/json",
+      },
+      body: JSON.stringify(input),
+    },
+  );
+
+  if (!response.ok) {
+    throw new Error(`Retro API request failed with status ${response.status}`);
+  }
+};
+
+export { addRetroCard, getRetroSession };

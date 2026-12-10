@@ -1,7 +1,11 @@
 import { Alert, CircularProgress } from "@mui/material";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useParams } from "react-router";
-import { getRetroSession, type RetroSessionData } from "../lib/retro-api";
+import {
+  addRetroCard,
+  getRetroSession,
+  type RetroSessionData,
+} from "../lib/retro-api";
 import { retroConfig, themeConfig } from "../retro-config";
 
 const RetroSessionPage = () => {
@@ -9,36 +13,58 @@ const RetroSessionPage = () => {
   const [session, setSession] = useState<RetroSessionData | null>(null);
   const [error, setError] = useState<string | null>(null);
 
+  const loadSession = useCallback(async () => {
+    if (!retroId) {
+      return;
+    }
+
+    try {
+      const data = await getRetroSession(retroId);
+      setSession(data);
+      setError(null);
+    } catch (requestError: unknown) {
+      setError(
+        requestError instanceof Error
+          ? requestError.message
+          : "The retro could not be loaded",
+      );
+    }
+  }, [retroId]);
+
   useEffect(() => {
     if (!retroId) {
       return;
     }
 
-    let cancelled = false;
-
-    const loadSession = async () => {
-      try {
-        const data = await getRetroSession(retroId);
-        if (!cancelled) {
-          setSession(data);
-        }
-      } catch (requestError: unknown) {
-        if (!cancelled) {
-          setError(
-            requestError instanceof Error
-              ? requestError.message
-              : "The retro could not be loaded",
-          );
-        }
-      }
-    };
-
-    void loadSession();
+    const initialLoadId = window.setTimeout(() => {
+      void loadSession();
+    }, 0);
+    const intervalId = window.setInterval(() => {
+      void loadSession();
+    }, 1000);
 
     return () => {
-      cancelled = true;
+      window.clearTimeout(initialLoadId);
+      window.clearInterval(intervalId);
     };
-  }, [retroId]);
+  }, [loadSession, retroId]);
+
+  const handleAddTicket = useCallback(
+    async (category: string, text: string) => {
+      if (!retroId) {
+        throw new Error("The retro ID is missing from the URL");
+      }
+
+      await addRetroCard(retroId, {
+        category,
+        text,
+        submittedBy: "retro-session",
+        anonymous: true,
+      });
+      await loadSession();
+    },
+    [loadSession, retroId],
+  );
 
   if (!retroId) {
     return <Alert severity="error">The retro ID is missing from the URL</Alert>;
@@ -62,7 +88,13 @@ const RetroSessionPage = () => {
   const theme = themeConfig.find((c) => c.theme === session.retro.theme)?.theme;
   return (
     <main>
-      {RetroComponent && <RetroComponent tickets={tickets} theme={theme} />}
+      {RetroComponent && (
+        <RetroComponent
+          tickets={tickets}
+          theme={theme}
+          onAddTicket={handleAddTicket}
+        />
+      )}
     </main>
   );
 };

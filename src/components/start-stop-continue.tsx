@@ -9,11 +9,13 @@ import { getRetroThemeStyles, RetroTheme } from "../themes/retro-theme";
 interface StartStopContinueProps {
   tickets: Ticket[];
   theme?: RetroTheme;
+  onAddTicket?: (category: string, text: string) => Promise<void>;
 }
 
 const StartStopContinue = ({
   tickets,
   theme = RetroTheme.Christmas,
+  onAddTicket,
 }: StartStopContinueProps) => {
   const themeStyles = getRetroThemeStyles(theme);
 
@@ -31,6 +33,11 @@ const StartStopContinue = ({
             ticketBorderColour={themeStyles.section.ticketBorder}
             ticketBorderRadius={themeStyles.section.ticketBorderRadius}
             textColour={themeStyles.section.textColour}
+            onAddTicket={
+              onAddTicket
+                ? (copy) => onAddTicket("start", copy)
+                : undefined
+            }
           />
           <RetroSection
             title="Stop"
@@ -41,6 +48,11 @@ const StartStopContinue = ({
             ticketBorderColour={themeStyles.section.ticketBorder}
             ticketBorderRadius={themeStyles.section.ticketBorderRadius}
             textColour={themeStyles.section.textColour}
+            onAddTicket={
+              onAddTicket
+                ? (copy) => onAddTicket("stop", copy)
+                : undefined
+            }
           />
           <RetroSection
             title="Continue"
@@ -51,6 +63,11 @@ const StartStopContinue = ({
             ticketBorderColour={themeStyles.section.ticketBorder}
             ticketBorderRadius={themeStyles.section.ticketBorderRadius}
             textColour={themeStyles.section.textColour}
+            onAddTicket={
+              onAddTicket
+                ? (copy) => onAddTicket("continue", copy)
+                : undefined
+            }
           />
           <RetroSection
             title="Shout Outs"
@@ -61,6 +78,11 @@ const StartStopContinue = ({
             ticketBorderColour={themeStyles.section.ticketBorder}
             ticketBorderRadius={themeStyles.section.ticketBorderRadius}
             textColour={themeStyles.section.textColour}
+            onAddTicket={
+              onAddTicket
+                ? (copy) => onAddTicket("shout-outs", copy)
+                : undefined
+            }
           />
         </div>
 
