@@ -14,6 +14,7 @@ export interface Ticket {
 export interface InteractiveOnlyRetroSectionProps {
   title: string;
   tickets: Ticket[];
+  onAddTicket?: (copy: string) => Promise<void>;
   addTicketButtonCopy: string;
   inputType: "text" | "number";
   inputPlaceholder: string;
@@ -28,6 +29,8 @@ export interface InteractiveOnlyRetroSectionProps {
 
 const InteractiveOnlyRetroSection: FC<InteractiveOnlyRetroSectionProps> = ({
   title,
+  tickets,
+  onAddTicket,
   addTicketButtonCopy,
   inputType,
   inputPlaceholder,
@@ -40,25 +43,43 @@ const InteractiveOnlyRetroSection: FC<InteractiveOnlyRetroSectionProps> = ({
   textColour = "inherit",
 }) => {
   const [ticket, setTicket] = useState("");
-  const [ticketList, setTicketList] = useState<Ticket[]>([]);
+  const [ticketList, setTicketList] = useState<Ticket[]>(tickets);
   const [showForm, setShowForm] = useState(false);
+  const [addError, setAddError] = useState<string | null>(null);
 
   const handleAddTicket = (event: React.ChangeEvent<HTMLInputElement>) => {
     setTicket(event.target.value);
   };
 
-  const handleClick = () => {
-    if (!ticket.trim()) {
+  const handleClick = async () => {
+    const trimmedTicket = ticket.trim();
+    if (!trimmedTicket) {
       return;
     }
-    setTicketList((currentTickets) => [
-      ...currentTickets,
-      { category: "category", copy: ticket },
-    ]);
 
-    setTicket("");
-    setShowForm(false);
+    try {
+      if (onAddTicket) {
+        await onAddTicket(trimmedTicket);
+      } else {
+        setTicketList((currentTickets) => [
+          ...currentTickets,
+          { category: "category", copy: trimmedTicket },
+        ]);
+      }
+
+      setTicket("");
+      setShowForm(false);
+      setAddError(null);
+    } catch (requestError: unknown) {
+      setAddError(
+        requestError instanceof Error
+          ? requestError.message
+          : "The item could not be added",
+      );
+    }
   };
+
+  const visibleTickets = onAddTicket ? tickets : ticketList;
 
   return (
     <div
@@ -90,12 +111,13 @@ const InteractiveOnlyRetroSection: FC<InteractiveOnlyRetroSectionProps> = ({
             <Button onClick={handleClick} sx={{ color: textColour }}>
               Add to board
             </Button>
+            {addError && <p role="alert">{addError}</p>}
           </div>
         )}
       </div>
 
       <div>
-        {ticketList.map((currentTicket, index) => (
+        {visibleTickets.map((currentTicket, index) => (
           <div
             className={styles.ticket}
             style={{

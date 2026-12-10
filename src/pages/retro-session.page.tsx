@@ -2,6 +2,7 @@ import { Alert, CircularProgress } from "@mui/material";
 import { useCallback, useEffect, useState } from "react";
 import { useParams } from "react-router";
 import {
+  addRetroAction,
   addRetroCard,
   getRetroSession,
   type RetroSessionData,
@@ -49,6 +50,22 @@ const RetroSessionPage = () => {
     };
   }, [loadSession, retroId]);
 
+  const handleAddAction = useCallback(
+    async (category: string, text: string) => {
+      if (!retroId) {
+        throw new Error("The retro ID is missing from the URL");
+      }
+
+      await addRetroAction(retroId, {
+        category,
+        text,
+        completed: false,
+      });
+      await loadSession();
+    },
+    [loadSession, retroId],
+  );
+
   const handleAddTicket = useCallback(
     async (category: string, text: string) => {
       if (!retroId) {
@@ -85,13 +102,18 @@ const RetroSessionPage = () => {
   const tickets = session.cards.map((card) => {
     return { category: card.category, copy: card.text };
   });
+  const actions = session.actions.map((action) => {
+    return { category: action.category, copy: action.text };
+  });
   const theme = themeConfig.find((c) => c.theme === session.retro.theme)?.theme;
   return (
     <main>
       {RetroComponent && (
         <RetroComponent
           tickets={tickets}
+          actions={actions}
           theme={theme}
+          onAddAction={handleAddAction}
           onAddTicket={handleAddTicket}
         />
       )}

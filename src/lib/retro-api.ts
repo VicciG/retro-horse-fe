@@ -10,6 +10,18 @@ export interface AddRetroCardInput {
   anonymous: boolean;
 }
 
+export interface RetroAction {
+  category: string;
+  text: string;
+  completed: boolean;
+}
+
+export interface AddRetroActionInput {
+  category: string;
+  text: string;
+  completed: boolean;
+}
+
 export interface RetroSessionData {
   retro: {
     id: string;
@@ -18,10 +30,7 @@ export interface RetroSessionData {
     style: string;
   };
   cards: RetroCard[];
-  actions: {
-    text: string;
-    completed: boolean;
-  }[];
+  actions: RetroAction[];
 }
 
 const apiBaseUrl = import.meta.env.VITE_RETRO_API_BASE_URL ?? "http://localhost:3000";
@@ -78,4 +87,33 @@ const addRetroCard = async (
   }
 };
 
-export { addRetroCard, getRetroSession };
+const addRetroAction = async (
+  retroId: string,
+  input: AddRetroActionInput,
+): Promise<void> => {
+  if (!apiToken) {
+    throw new Error("VITE_RETRO_API_TOKEN is not configured");
+  }
+
+  const response = await fetch(
+    new URL(
+      `/retros/${encodeURIComponent(retroId)}/actions`,
+      apiBaseUrl,
+    ),
+    {
+      method: "POST",
+      headers: {
+        accept: "application/json",
+        authorization: `Bearer ${apiToken}`,
+        "content-type": "application/json",
+      },
+      body: JSON.stringify(input),
+    },
+  );
+
+  if (!response.ok) {
+    throw new Error(`Retro API request failed with status ${response.status}`);
+  }
+};
+
+export { addRetroAction, addRetroCard, getRetroSession };

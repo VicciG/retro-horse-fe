@@ -8,14 +8,18 @@ import { getRetroThemeStyles, RetroTheme } from "../themes/retro-theme";
 
 interface StartStopContinueProps {
   tickets: Ticket[];
+  actions?: Ticket[];
   theme?: RetroTheme;
   onAddTicket?: (category: string, text: string) => Promise<void>;
+  onAddAction?: (category: string, text: string) => Promise<void>;
 }
 
 const StartStopContinue = ({
   tickets,
+  actions = [],
   theme = RetroTheme.Christmas,
   onAddTicket,
+  onAddAction,
 }: StartStopContinueProps) => {
   const themeStyles = getRetroThemeStyles(theme);
 
@@ -89,7 +93,9 @@ const StartStopContinue = ({
         <div className={styles.interactiveOnlyRetroSectionsContainer}>
           <InteractiveOnlyRetroSection
             title={"Previous Actions"}
-            tickets={[]}
+            tickets={actions.filter(
+              (action) => action.category === "previous-actions",
+            )}
             addTicketButtonCopy={"Add action"}
             inputType={"text"}
             inputPlaceholder={"Add a previous action"}
@@ -101,10 +107,17 @@ const StartStopContinue = ({
               themeStyles.interactiveSection.ticketBorderRadius
             }
             textColour={themeStyles.interactiveSection.textColour}
+            onAddTicket={
+              onAddAction
+                ? (copy) => onAddAction("previous-actions", copy)
+                : undefined
+            }
           />
           <InteractiveOnlyRetroSection
             title={"Temp Check"}
-            tickets={[]}
+            tickets={actions.filter(
+              (action) => action.category === "temp-check",
+            )}
             addTicketButtonCopy={"Add temp check"}
             inputType={"number"}
             inputPlaceholder={"Add your temp check"}
@@ -116,10 +129,17 @@ const StartStopContinue = ({
               themeStyles.interactiveSection.ticketBorderRadius
             }
             textColour={themeStyles.interactiveSection.textColour}
+            onAddTicket={
+              onAddAction
+                ? (copy) => onAddAction("temp-check", copy)
+                : undefined
+            }
           />
           <InteractiveOnlyRetroSection
             title={"Actions to Take Away"}
-            tickets={[]}
+            tickets={actions.filter(
+              (action) => action.category === "actions-to-take-away",
+            )}
             addTicketButtonCopy={"Add action"}
             inputType={"text"}
             inputPlaceholder={"Add a future action"}
@@ -131,6 +151,11 @@ const StartStopContinue = ({
               themeStyles.interactiveSection.ticketBorderRadius
             }
             textColour={themeStyles.interactiveSection.textColour}
+            onAddTicket={
+              onAddAction
+                ? (copy) => onAddAction("actions-to-take-away", copy)
+                : undefined
+            }
           />
         </div>
       </div>
