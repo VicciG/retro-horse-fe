@@ -86,6 +86,8 @@ const InteractiveOnlyRetroSection: FC<InteractiveOnlyRetroSectionProps> = ({
       className={styles.interactiveOnlyRetroSectionContainer}
       style={{
         backgroundColor: sectionColour,
+        backgroundImage:
+          "linear-gradient(145deg, rgba(255, 255, 255, 0.28), rgba(0, 0, 0, 0.18))",
         borderColor: sectionBorderColour,
         color: textColour,
       }}
@@ -93,14 +95,11 @@ const InteractiveOnlyRetroSection: FC<InteractiveOnlyRetroSectionProps> = ({
       <h3>{title}</h3>
 
       <div className={styles.addTicketContainer}>
-        <Button
-          onClick={() => setShowForm(true)}
-          sx={{ color: textColour }}
-        >
+        <Button onClick={() => setShowForm(true)} sx={{ color: textColour }}>
           {addTicketButtonCopy}
         </Button>
         {showForm && (
-          <div className={styles.ticketGrid}>
+          <div>
             <input
               type={inputType}
               placeholder={inputPlaceholder}
@@ -116,13 +115,15 @@ const InteractiveOnlyRetroSection: FC<InteractiveOnlyRetroSectionProps> = ({
         )}
       </div>
 
-      <div>
+      <div className={styles.ticketGrid}>
         {visibleTickets.map((currentTicket, index) => (
           <div
             className={styles.ticket}
             style={{
               backgroundColor:
                 ticketColours?.[index % ticketColours.length] ?? ticketColour,
+              backgroundImage:
+                "linear-gradient(145deg, rgba(255, 255, 255, 0.3), rgba(0, 0, 0, 0.16))",
               borderColor: ticketBorderColour,
               borderRadius: ticketBorderRadius,
               color: textColour,

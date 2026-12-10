@@ -80,6 +80,8 @@ const RetroSection: FC<RetroSectionProps> = ({
       className={styles.retroSectionContainer}
       style={{
         backgroundColor: sectionColour,
+        backgroundImage:
+          "linear-gradient(145deg, rgba(255, 255, 255, 0.28), rgba(0, 0, 0, 0.18))",
         borderColor: sectionBorderColour,
         color: textColour,
       }}
@@ -87,14 +89,11 @@ const RetroSection: FC<RetroSectionProps> = ({
       <h4>{title}</h4>
 
       <div className={styles.addTicketContainer}>
-        <Button
-          onClick={() => setShowForm(true)}
-          sx={{ color: textColour }}
-        >
+        <Button onClick={() => setShowForm(true)} sx={{ color: textColour }}>
           Add ticket
         </Button>
         {showForm && (
-          <div className={styles.ticketGrid}>
+          <div>
             <input
               type="text"
               placeholder="Add ticket to retro"
@@ -110,13 +109,15 @@ const RetroSection: FC<RetroSectionProps> = ({
         )}
       </div>
 
-      <div>
+      <div className={styles.ticketGrid}>
         {visibleTickets.map((currentTicket, index) => (
           <div
             className={styles.ticket}
             style={{
               backgroundColor:
                 ticketColours?.[index % ticketColours.length] ?? ticketColour,
+              backgroundImage:
+                "linear-gradient(145deg, rgba(255, 255, 255, 0.3), rgba(0, 0, 0, 0.16))",
               borderColor: ticketBorderColour,
               borderRadius: ticketBorderRadius,
               color: textColour,
