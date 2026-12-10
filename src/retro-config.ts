@@ -1,4 +1,5 @@
 import StartStopContinue from "./components/start-stop-continue";
+import { RetroTheme } from "./themes/retro-theme";
 
 const stopStartContinue = {
   id: "start-stop-continue",
@@ -24,3 +25,7 @@ const likedLearnedLackedLonged = {
 };
 
 export const retroConfig = [stopStartContinue, likedLearnedLackedLonged];
+export const themeConfig = [
+  { themeName: "Christmas", theme: RetroTheme.Christmas },
+  { themeName: "AutoTrader", theme: RetroTheme.Autotrader },
+];

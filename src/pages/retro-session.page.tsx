@@ -2,7 +2,7 @@ import { Alert, CircularProgress } from "@mui/material";
 import { useEffect, useState } from "react";
 import { useParams } from "react-router";
 import { getRetroSession, type RetroSessionData } from "../lib/retro-api";
-import { retroConfig } from "../retro-config";
+import { retroConfig, themeConfig } from "../retro-config";
 
 const RetroSessionPage = () => {
   const { retroId } = useParams();
@@ -59,7 +59,12 @@ const RetroSessionPage = () => {
   const tickets = session.cards.map((card) => {
     return { category: card.category, copy: card.text };
   });
-  return <main>{RetroComponent && <RetroComponent tickets={tickets} />}</main>;
+  const theme = themeConfig.find((c) => c.theme === session.retro.theme)?.theme;
+  return (
+    <main>
+      {RetroComponent && <RetroComponent tickets={tickets} theme={theme} />}
+    </main>
+  );
 };
 
 export default RetroSessionPage;
