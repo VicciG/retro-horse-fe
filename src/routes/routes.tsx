@@ -4,6 +4,7 @@ import StartRetroPage from "../pages/start-retro.page";
 import RetroSessionPage from "../pages/retro-session.page";
 import LikedLearned from "../components/liked-learned";
 import Starfish from "../components/starfish";
+import WhatWentWell from "../components/what-went-well";
 
 const RetroHorseRoutes = () => {
   return (
@@ -16,6 +17,7 @@ const RetroHorseRoutes = () => {
         />
         <Route path="/liked-learned" element={<LikedLearned tickets={[]} />} />
         <Route path="/starfish" element={<Starfish tickets={[]} />} />
+        <Route path="/what-went-well" element={<WhatWentWell tickets={[]} />} />
         <Route path="/session/:retroId" element={<RetroSessionPage />} />
       </Routes>
     </BrowserRouter>
