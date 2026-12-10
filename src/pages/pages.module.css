@@ -9,6 +9,39 @@
     flex-wrap: wrap;
 }
 
+.starfishRetroSectionsContainer {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-areas:
+        ". first ."
+        "fifth . second"
+        "fourth . third";
+}
+
+.starfishRetroSectionsContainer > * {
+    min-width: 300px;
+}
+
+.starfishRetroSectionsContainer > :nth-child(1) {
+    grid-area: first;
+}
+
+.starfishRetroSectionsContainer > :nth-child(2) {
+    grid-area: second;
+}
+
+.starfishRetroSectionsContainer > :nth-child(3) {
+    grid-area: third;
+}
+
+.starfishRetroSectionsContainer > :nth-child(4) {
+    grid-area: fourth;
+}
+
+.starfishRetroSectionsContainer > :nth-child(5) {
+    grid-area: fifth;
+}
+
 .interactiveOnlyRetroSectionsContainer {
     display: flex;
     flex-direction: column;

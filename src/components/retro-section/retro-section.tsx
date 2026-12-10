@@ -71,7 +71,7 @@ const RetroSection: FC<RetroSectionProps> = ({
           Add ticket
         </Button>
         {showForm && (
-          <div>
+          <div className={styles.ticketGrid}>
             <input
               type="text"
               placeholder="Add ticket to retro"

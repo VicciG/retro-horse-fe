@@ -79,7 +79,7 @@ const InteractiveOnlyRetroSection: FC<InteractiveOnlyRetroSectionProps> = ({
           {addTicketButtonCopy}
         </Button>
         {showForm && (
-          <div>
+          <div className={styles.ticketGrid}>
             <input
               type={inputType}
               placeholder={inputPlaceholder}

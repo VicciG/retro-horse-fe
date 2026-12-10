@@ -4,10 +4,7 @@ import InteractiveOnlyRetroSection, {
 } from "../components/interactive-only-retro-section/interactive-only-retro-section";
 import RetroSection from "../components/retro-section/retro-section";
 import styles from "../pages/pages.module.css";
-import {
-  getRetroThemeStyles,
-  RetroTheme,
-} from "../themes/retro-theme";
+import { getRetroThemeStyles, RetroTheme } from "../themes/retro-theme";
 
 interface StartStopContinueProps {
   tickets: Ticket[];
@@ -23,14 +20,8 @@ const StartStopContinue = ({
   return (
     <div style={{ color: themeStyles.section.textColour }}>
       <h1>Team Name</h1>
-      {/* 4 interactive sections:
-      - Start
-      - Stop
-      - Continue
-      - Shout Outs */}
       <div className={styles.pageContainer}>
         <div className={styles.retroSectionsContainer}>
-          {/* separate component for pulling in previous actions, or could we use same reusable RetroSection but disable button if is previous_actions?  */}
           <RetroSection
             title="Start"
             tickets={tickets.filter((t) => t.category === "start")}
@@ -84,7 +75,9 @@ const StartStopContinue = ({
             sectionBorderColour={themeStyles.interactiveSection.sectionBorder}
             ticketColours={themeStyles.interactiveSection.ticketColours}
             ticketBorderColour={themeStyles.interactiveSection.ticketBorder}
-            ticketBorderRadius={themeStyles.interactiveSection.ticketBorderRadius}
+            ticketBorderRadius={
+              themeStyles.interactiveSection.ticketBorderRadius
+            }
             textColour={themeStyles.interactiveSection.textColour}
           />
           <InteractiveOnlyRetroSection
@@ -97,7 +90,9 @@ const StartStopContinue = ({
             sectionBorderColour={themeStyles.interactiveSection.sectionBorder}
             ticketColours={themeStyles.interactiveSection.ticketColours}
             ticketBorderColour={themeStyles.interactiveSection.ticketBorder}
-            ticketBorderRadius={themeStyles.interactiveSection.ticketBorderRadius}
+            ticketBorderRadius={
+              themeStyles.interactiveSection.ticketBorderRadius
+            }
             textColour={themeStyles.interactiveSection.textColour}
           />
           <InteractiveOnlyRetroSection
@@ -110,7 +105,9 @@ const StartStopContinue = ({
             sectionBorderColour={themeStyles.interactiveSection.sectionBorder}
             ticketColours={themeStyles.interactiveSection.ticketColours}
             ticketBorderColour={themeStyles.interactiveSection.ticketBorder}
-            ticketBorderRadius={themeStyles.interactiveSection.ticketBorderRadius}
+            ticketBorderRadius={
+              themeStyles.interactiveSection.ticketBorderRadius
+            }
             textColour={themeStyles.interactiveSection.textColour}
           />
         </div>
