@@ -2,6 +2,7 @@ import { Alert, CircularProgress } from "@mui/material";
 import { useEffect, useState } from "react";
 import { useParams } from "react-router";
 import { getRetroSession, type RetroSessionData } from "../lib/retro-api";
+import { retroConfig } from "../retro-config";
 
 const RetroSessionPage = () => {
   const { retroId } = useParams();
@@ -50,28 +51,15 @@ const RetroSessionPage = () => {
   if (!session) {
     return <CircularProgress aria-label="Loading retro" />;
   }
+  console.log({ session });
 
-  return (
-    <main>
-      <h1>{session.retro.style}</h1>
-      <p>
-        {session.retro.theme} retro for {session.retro.date}
-      </p>
-      <section>
-        <h2>Cards</h2>
-        {session.cards.length === 0 ? (
-          <p>No cards were submitted.</p>
-        ) : (
-          session.cards.map((card, index) => (
-            <article key={`${card.category}-${index}`}>
-              <h3>{card.category}</h3>
-              <p>{card.text}</p>
-            </article>
-          ))
-        )}
-      </section>
-    </main>
-  );
+  const RetroComponent = retroConfig.find(
+    (config) => config.id === session.retro.style,
+  )?.view;
+  const tickets = session.cards.map((card) => {
+    return { category: card.category, copy: card.text };
+  });
+  return <main>{RetroComponent && <RetroComponent tickets={tickets} />}</main>;
 };
 
 export default RetroSessionPage;

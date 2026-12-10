@@ -22,13 +22,14 @@ export interface RetroSectionProps {
 
 const RetroSection: FC<RetroSectionProps> = ({
   title,
+  tickets,
   sectionColour = "#9ACD32",
   sectionBorderColour = "#228B22",
   ticketColour = "#FAFA33",
   ticketBorderColour = "#E1AD01",
 }) => {
   const [ticket, setTicket] = useState("");
-  const [ticketList, setTicketList] = useState<Ticket[]>([]);
+  const [ticketList, setTicketList] = useState(tickets);
   const [showForm, setShowForm] = useState(false);
 
   const handleAddTicket = (event: React.ChangeEvent<HTMLInputElement>) => {

@@ -7,8 +7,8 @@ import styles from "./interactive-only-retro-section.module.css";
 // }
 
 export interface Ticket {
+  category: string;
   copy: string;
-  section?: string;
 }
 
 export interface InteractiveOnlyRetroSectionProps {
@@ -45,7 +45,10 @@ const InteractiveOnlyRetroSection: FC<InteractiveOnlyRetroSectionProps> = ({
     if (!ticket.trim()) {
       return;
     }
-    setTicketList((currentTickets) => [...currentTickets, { copy: ticket }]);
+    setTicketList((currentTickets) => [
+      ...currentTickets,
+      { category: "category", copy: ticket },
+    ]);
 
     setTicket("");
     setShowForm(false);
