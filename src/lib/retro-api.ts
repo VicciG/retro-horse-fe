@@ -116,4 +116,28 @@ const addRetroAction = async (
   }
 };
 
-export { addRetroAction, addRetroCard, getRetroSession };
+const exportRetro = async (retroId: string): Promise<void> => {
+  if (!apiToken) {
+    throw new Error("VITE_RETRO_API_TOKEN is not configured");
+  }
+
+  const response = await fetch(
+    new URL(
+      `/retros/${encodeURIComponent(retroId)}/export`,
+      apiBaseUrl,
+    ),
+    {
+      method: "POST",
+      headers: {
+        accept: "application/json",
+        authorization: `Bearer ${apiToken}`,
+      },
+    },
+  );
+
+  if (!response.ok) {
+    throw new Error(`Retro API request failed with status ${response.status}`);
+  }
+};
+
+export { addRetroAction, addRetroCard, exportRetro, getRetroSession };

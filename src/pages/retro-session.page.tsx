@@ -4,6 +4,7 @@ import { useParams } from "react-router";
 import {
   addRetroAction,
   addRetroCard,
+  exportRetro,
   getRetroSession,
   type RetroSessionData,
 } from "../lib/retro-api";
@@ -83,6 +84,14 @@ const RetroSessionPage = () => {
     [loadSession, retroId],
   );
 
+  const handleEndRetro = useCallback(async () => {
+    if (!retroId) {
+      throw new Error("The retro ID is missing from the URL");
+    }
+
+    await exportRetro(retroId);
+  }, [retroId]);
+
   if (!retroId) {
     return <Alert severity="error">The retro ID is missing from the URL</Alert>;
   }
@@ -115,6 +124,7 @@ const RetroSessionPage = () => {
           theme={theme}
           onAddAction={handleAddAction}
           onAddTicket={handleAddTicket}
+          onEndRetro={handleEndRetro}
         />
       )}
     </main>

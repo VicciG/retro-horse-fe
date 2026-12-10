@@ -12,6 +12,7 @@ interface StartStopContinueProps {
   theme?: RetroTheme;
   onAddTicket?: (category: string, text: string) => Promise<void>;
   onAddAction?: (category: string, text: string) => Promise<void>;
+  onEndRetro?: () => Promise<void>;
 }
 
 const StartStopContinue = ({
@@ -20,6 +21,7 @@ const StartStopContinue = ({
   theme = RetroTheme.Christmas,
   onAddTicket,
   onAddAction,
+  onEndRetro,
 }: StartStopContinueProps) => {
   const themeStyles = getRetroThemeStyles(theme);
 
@@ -159,7 +161,7 @@ const StartStopContinue = ({
           />
         </div>
       </div>
-      <EndRetroButton />
+      <EndRetroButton onEndRetro={onEndRetro} />
     </div>
   );
 };
